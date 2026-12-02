@@ -1,13 +1,4 @@
-buildscript {
-    repositories {
-        google()
-        mavenCentral()
-    }
-    dependencies {
-        classpath 'com.android.tools.build:gradle:8.5.2'
-    }
-}
-
+// Root build.gradle — no buildscript needed; app module uses the plugins DSL.
 allprojects {
     repositories {
         google()
