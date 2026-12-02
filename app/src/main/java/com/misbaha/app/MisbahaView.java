@@ -137,7 +137,7 @@ public class MisbahaView extends View {
         w = nw; h = nh;
         float minDim = Math.min(w, h);
         beadBaseR = Math.max(4f, minDim * 0.016f);
-        visible = TOTAL; // full circular ring
+        visible = 14; // full-circle geometry, only render the top arc
         buildCurve();
         rebuildSprites();
     }
@@ -477,9 +477,10 @@ public class MisbahaView extends View {
         float scrollEff = scroll + dragDelta;
         float pulse = 0.5f + 0.5f * (float) Math.sin(System.nanoTime() / 1_000_000_000.0 * 2 * Math.PI * 1.1);
 
-        // full circular ring: draw all 100 beads, active last
-        for (int k = TOTAL - 1; k >= 1; k--) {
-            drawBeadAt(canvas, k, scrollEff, pulse, beadBaseR);
+        // full-circle geometry, only render the top arc (not the entire ring)
+        for (int k = visible; k >= 1; k--) {
+            drawBeadAt(canvas, -k, scrollEff, pulse, beadBaseR);
+            drawBeadAt(canvas, +k, scrollEff, pulse, beadBaseR);
         }
         drawBeadAt(canvas, 0, scrollEff, pulse, beadBaseR);
 

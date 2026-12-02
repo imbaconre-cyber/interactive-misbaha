@@ -62,15 +62,27 @@ public class SettingsSheet {
         int pad = dp(context, 16);
 
         ScrollView scroll = new ScrollView(context);
+        scroll.setBackgroundColor(0xFF0E1622);
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(pad, pad, pad, pad * 2);
+        root.setBackgroundColor(0xFF0E1622);
         scroll.addView(root);
 
-        // Title
-        TextView title = text(context, L10n.t("settings"), 20, 0xFFE9C873);
-        title.setTypeface(android.graphics.Typeface.SERIF, android.graphics.Typeface.BOLD);
-        root.addView(title);
+        // Title with ornament
+        LinearLayout titleRow = new LinearLayout(context);
+        titleRow.setOrientation(LinearLayout.HORIZONTAL);
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
+        android.widget.ImageView ornament = new android.widget.ImageView(context);
+        ornament.setImageResource(R.drawable.ic_misbaha_star);
+        ornament.setColorFilter(0xFFE9C873, android.graphics.PorterDuff.Mode.SRC_IN);
+        int osz = dp(context, 26);
+        ornament.setLayoutParams(new LinearLayout.LayoutParams(osz, osz));
+        titleRow.addView(ornament);
+        TextView title = text(context, "  " + L10n.t("settings"), 22, 0xFFE9C873);
+        try { title.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(context, R.font.amiri_bold)); } catch (Exception e) { title.setTypeface(android.graphics.Typeface.SERIF, android.graphics.Typeface.BOLD); }
+        titleRow.addView(title);
+        root.addView(titleRow);
 
         // ---------- Target ----------
         root.addView(section(context, L10n.t("target")));
@@ -220,6 +232,11 @@ public class SettingsSheet {
         root.addView(langGroup);
 
         dialog.setContentView(scroll);
+        try {
+            dialog.getBehavior().setState(com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED);
+            dialog.getBehavior().setSkipCollapsed(true);
+            dialog.getBehavior().setPeekHeight(0);
+        } catch (Exception ignored) {}
         dialog.show();
     }
 
