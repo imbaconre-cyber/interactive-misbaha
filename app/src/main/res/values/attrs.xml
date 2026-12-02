@@ -1,0 +1,7 @@
+<resources>
+    <declare-styleable name="MisbahaView">
+        <attr name="beadColor" format="color" />
+        <attr name="accentColor" format="color" />
+        <attr name="tasselColor" format="color" />
+    </declare-styleable>
+</resources>

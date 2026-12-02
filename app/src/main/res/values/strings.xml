@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">المسبحة</string>
+    <string name="current_dhikr">الذكر الحالي</string>
+    <string name="repetitions">عدد المرات</string>
+    <string name="virtue">الفضل</string>
+    <string name="of">من</string>
+    <string name="reset">إعادة</string>
+    <string name="count">تسبيح</string>
+    <string name="auto">تلقائي</string>
+    <string name="pause">إيقاف</string>
+    <string name="settings">الإعدادات</string>
+    <string name="listen">استمع</string>
+    <string name="guidance">ما الذي أقول؟</string>
+</resources>
