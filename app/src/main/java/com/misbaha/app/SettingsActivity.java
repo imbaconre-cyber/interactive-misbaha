@@ -12,9 +12,10 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 
+import android.widget.SeekBar;
+
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.checkbox.MaterialCheckBox;
-import com.google.android.material.seekbar.MaterialSeekBar;
 
 public class SettingsActivity extends AppCompatActivity {
 
@@ -22,7 +23,7 @@ public class SettingsActivity extends AppCompatActivity {
     private SharedPreferences.Editor editor;
 
     private MaterialCheckBox cbSound, cbVibration, cbVoice, cbVirtue, cbRepetition, cbTranslit;
-    private MaterialSeekBar seekSpeed;
+    private SeekBar seekSpeed;
     private android.widget.TextView speedLabel;
 
     @Override
@@ -73,10 +74,19 @@ public class SettingsActivity extends AppCompatActivity {
         cbRepetition.setOnCheckedChangeListener((b, checked) -> editor.putBoolean("prefs_repetition", checked).apply());
         cbTranslit.setOnCheckedChangeListener((b, checked) -> editor.putBoolean("prefs_translit", checked).apply());
 
-        seekSpeed.addOnChangeListener((seekBar, position, fromUser) -> {
-            int val = 1800 - (position * 16);
-            editor.putInt("prefs_speed", val).apply();
-            speedLabel.setText(val + "ms");
+        seekSpeed.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int position, boolean fromUser) {
+                int val = 1800 - (position * 16);
+                editor.putInt("prefs_speed", val).apply();
+                speedLabel.setText(val + "ms");
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {}
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {}
         });
 
         MaterialButton btnBg = findViewById(R.id.btn_bg);
