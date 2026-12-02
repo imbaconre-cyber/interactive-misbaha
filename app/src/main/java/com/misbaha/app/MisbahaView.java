@@ -148,10 +148,13 @@ public class MisbahaView extends View {
         float pad = beadBaseR + 1f; // edge-to-edge: ring hugs the screen
         float ringR = Math.max(10f, Math.min(w, h) / 2f - pad);
 
+        // NOT a full tiny circle: render only the top arc, edge-to-edge.
+        // Circle math (arc table) is full-circle; only the drawn cord is the top arc.
+        android.graphics.RectF ring = new android.graphics.RectF(cx - ringR, cy - ringR, cx + ringR, cy + ringR);
         cordPath = new Path();
-        cordPath.addCircle(cx, cy, ringR, Path.Direction.CW);
+        cordPath.arcTo(ring, 180f, 180f, true); // left edge -> top -> right edge
         cordPath2.reset();
-        cordPath2.addCircle(cx, cy, ringR, Path.Direction.CW);
+        cordPath2.arcTo(ring, 180f, 180f, true);
 
         int samples = arcSamples;
         arcTable = new float[samples + 1];
