@@ -18,8 +18,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.materialswitch.MaterialSwitch;
-import com.google.android.material.slider.Slider;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -115,7 +114,7 @@ public class SettingsSheet {
             if (i % perRow == 0) { row = new LinearLayout(context); row.setOrientation(LinearLayout.HORIZONTAL); matGrid.addView(row); }
             Materials.Preset preset = Materials.PRESETS[i];
             final int idx = i;
-            MaterialButton btn = new MaterialButton(context, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
+            MaterialButton btn = new MaterialButton(context);
             btn.setText(L10n.t(preset.key));
             btn.setTextSize(11);
             btn.setCheckable(true);
@@ -160,7 +159,7 @@ public class SettingsSheet {
             bgGroup.addView(chip);
         }
         root.addView(bgGroup);
-        MaterialButton pickImage = new MaterialButton(context, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
+        MaterialButton pickImage = new MaterialButton(context);
         pickImage.setText(L10n.t("custom_image"));
         pickImage.setIconResource(R.drawable.ic_image);
         LinearLayout.LayoutParams pip = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -178,12 +177,19 @@ public class SettingsSheet {
         // speed
         TextView speedLabel = text(context, L10n.t("speed"), 14, 0xFFF3EFE4);
         root.addView(speedLabel);
-        Slider slider = new Slider(context);
-        slider.setValueFrom(200f); slider.setValueTo(1800f);
-        slider.setStepSize(50f);
+        android.widget.SeekBar slider = new android.widget.SeekBar(context);
+        slider.setMax(1600); // 200..1800 ms
         int speed = prefs.getInt(P_SPEED, 800);
-        slider.setValue(Math.max(200f, Math.min(1800f, speed)));
-        slider.addOnChangeListener((s, value, fromUser) -> { prefs.edit().putInt(P_SPEED, (int) value).apply(); host.onSettingsChanged(); });
+        slider.setProgress(Math.max(0, Math.min(1600, speed - 200)));
+        slider.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(android.widget.SeekBar sb, int progress, boolean fromUser) {
+                if (!fromUser) return;
+                prefs.edit().putInt(P_SPEED, 200 + progress).apply();
+                host.onSettingsChanged();
+            }
+            @Override public void onStartTrackingTouch(android.widget.SeekBar sb) {}
+            @Override public void onStopTrackingTouch(android.widget.SeekBar sb) {}
+        });
         root.addView(slider);
 
         // ---------- Display ----------
@@ -228,7 +234,7 @@ public class SettingsSheet {
     }
 
     private static View switchRow(Context ctx, SharedPreferences prefs, Host host, String label, String key, boolean def) {
-        MaterialSwitch sw = new MaterialSwitch(ctx);
+        SwitchMaterial sw = new SwitchMaterial(ctx);
         sw.setText(label);
         sw.setChecked(prefs.getBoolean(key, def));
         sw.setPadding(0, dp(ctx, 6), 0, dp(ctx, 6));

@@ -136,52 +136,43 @@ public class MisbahaView extends View {
         super.onSizeChanged(nw, nh, oldw, oldh);
         w = nw; h = nh;
         float minDim = Math.min(w, h);
-        beadBaseR = Math.max(7f, minDim * 0.034f);
-        visible = Math.max(11, (int) (minDim / (beadBaseR * 2.3f)) / 2);
-        if (visible > 21) visible = 21;
+        beadBaseR = Math.max(4f, minDim * 0.016f);
+        visible = TOTAL; // full circular ring
         buildCurve();
         rebuildSprites();
     }
 
     private void buildCurve() {
         if (w == 0 || h == 0) return;
-        float padTop = h * 0.10f;
-        float padBottom = h * 0.10f;
-        float top = padTop, bottom = h - padBottom;
-        float cx = w / 2f;
-        float amp = w * 0.16f;
-        // cubic bezier vertical strand with gentle S-curve
-        float[] px = {cx - amp * 0.55f, cx + amp, cx - amp, cx + amp * 0.55f};
-        float[] py = {top, top + (bottom - top) * 0.34f, top + (bottom - top) * 0.66f, bottom};
+        float cx = w / 2f, cy = h / 2f;
+        float pad = beadBaseR * 1.8f + 6f;
+        float ringR = Math.max(10f, Math.min(w, h) / 2f - pad);
 
         cordPath = new Path();
-        cordPath.moveTo(px[0], py[0]);
-        cordPath.cubicTo(px[1], py[1], px[2], py[2], px[3], py[3]);
-        // slight second curve back for richness
+        cordPath.addCircle(cx, cy, ringR, Path.Direction.CW);
         cordPath2.reset();
-        cordPath2.moveTo(px[0], py[0]);
-        cordPath2.cubicTo(px[1], py[1], px[2], py[2], px[3], py[3]);
+        cordPath2.addCircle(cx, cy, ringR, Path.Direction.CW);
 
         int samples = arcSamples;
         arcTable = new float[samples + 1];
         arcX = new float[samples + 1];
         arcY = new float[samples + 1];
+        // full circle, start at top, clockwise
         float prevX = 0, prevY = 0, len = 0;
         for (int i = 0; i <= samples; i++) {
-            float f = i / (float) samples;
-            pointOnCurve(f, px, py, tmp);
-            float x = tmp[0], y = tmp[1];
-            if (i > 0) {
-                len += (float) Math.hypot(x - prevX, y - prevY);
-            }
+            float frac = i / (float) samples;
+            float ang = (float) (-Math.PI / 2.0 + frac * 2.0 * Math.PI);
+            float x = cx + ringR * (float) Math.cos(ang);
+            float y = cy + ringR * (float) Math.sin(ang);
+            if (i > 0) len += (float) Math.hypot(x - prevX, y - prevY);
             arcTable[i] = len;
             arcX[i] = x;
             arcY[i] = y;
             prevX = x; prevY = y;
         }
         totalLength = len;
-        sFocus = totalLength * 0.5f;
-        spacing = totalLength / (2f * visible + 1f);
+        sFocus = 0f; // active bead at top
+        spacing = totalLength / (float) TOTAL; // one slot per bead around the ring
         float cordW = Math.max(1.4f, beadBaseR * 0.16f);
         cordPaint.setStrokeWidth(cordW);
         cordShadowPaint.setStrokeWidth(cordW * 1.6f);
@@ -216,6 +207,11 @@ public class MisbahaView extends View {
     private void pointAtArc(float s, float[] out) {
         if (arcX == null || arcY == null || arcSamples == 0 || totalLength <= 0) {
             out[0] = w / 2f; out[1] = h / 2f; return;
+        }
+        // wrap around full ring
+        if (totalLength > 0) {
+            s = s % totalLength;
+            if (s < 0) s += totalLength;
         }
         float f = paramAtArc(s);
         // sample stored table
@@ -481,11 +477,9 @@ public class MisbahaView extends View {
         float scrollEff = scroll + dragDelta;
         float pulse = 0.5f + 0.5f * (float) Math.sin(System.nanoTime() / 1_000_000_000.0 * 2 * Math.PI * 1.1);
 
-        // draw imam tassel behind everything if imam near center
-        // beads
-        for (int k = visible; k >= 1; k--) {
-            drawBeadAt(canvas, -k, scrollEff, pulse, beadBaseR);
-            drawBeadAt(canvas, +k, scrollEff, pulse, beadBaseR);
+        // full circular ring: draw all 100 beads, active last
+        for (int k = TOTAL - 1; k >= 1; k--) {
+            drawBeadAt(canvas, k, scrollEff, pulse, beadBaseR);
         }
         drawBeadAt(canvas, 0, scrollEff, pulse, beadBaseR);
 
@@ -517,12 +511,10 @@ public class MisbahaView extends View {
         float frac = scrollEff - (float) Math.floor(scrollEff);
         float pReal = p - frac; // fractional position along arc
         float s = sFocus + pReal * spacing;
-        if (s < 0.5f || s > totalLength - 0.5f) return;
-        pointAtArc(s, tmp);
+        pointAtArc(s, tmp); // wraps around full ring
         float x = tmp[0], y = tmp[1];
 
-        float depth = 1f - Math.min(1f, Math.abs(pReal) / (visible + 1f));
-        float scale = 0.62f + 0.38f * depth;
+        float scale = 1f; // full ring: uniform beads
         int type = beadType(num1);
         float r = baseR * scale;
         boolean active = (p == 0);
