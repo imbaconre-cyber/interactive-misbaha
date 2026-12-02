@@ -136,7 +136,7 @@ public class MisbahaView extends View {
         super.onSizeChanged(nw, nh, oldw, oldh);
         w = nw; h = nh;
         float minDim = Math.min(w, h);
-        beadBaseR = Math.max(4f, minDim * 0.022f); // bigger beads, tightly packed
+        beadBaseR = Math.max(6f, minDim * 0.030f); // big beads, tightly packed
         visible = 13; // ~13 at once, top arc of a full circle
         buildCurve();
         rebuildSprites();
@@ -145,7 +145,7 @@ public class MisbahaView extends View {
     private void buildCurve() {
         if (w == 0 || h == 0) return;
         float cx = w / 2f, cy = h / 2f;
-        float pad = beadBaseR * 1.5f + 4f;
+        float pad = beadBaseR * 1.2f + 2f;
         float ringR = Math.max(10f, Math.min(w, h) / 2f - pad);
 
         cordPath = new Path();
