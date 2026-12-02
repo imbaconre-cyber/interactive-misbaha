@@ -1,237 +1,277 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/colorPrimaryDark"
-    android:orientation="vertical">
+    android:layout_height="match_parent">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
+    <com.misbaha.app.AuroraBackgroundView
+        android:id="@+id/bg"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="@color/colorPrimaryDark"
-        app:title="@string/app_name"
-        app:titleTextColor="@color/text_primary" />
+        android:layout_height="match_parent" />
 
     <LinearLayout
+        android:id="@+id/content"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:gravity="end"
-        android:paddingRight="8dp">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="14dp">
 
-        <ImageButton
-            android:id="@+id/btn_settings"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:contentDescription="Settings"
-            android:src="@drawable/ic_settings"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:tint="@color/text_primary" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:orientation="horizontal"
-        android:padding="8dp">
-
-        <!-- Left: Dhikr panel -->
+        <!-- Header -->
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="8dp">
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="6dp">
+
+            <ImageView
+                android:id="@+id/ornament"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="10dp"
+                android:src="@drawable/ic_misbaha_star"
+                android:tint="@color/gold" />
 
             <TextView
-                android:id="@+id/dhikr_label"
-                android:layout_width="wrap_content"
+                android:id="@+id/title"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="@string/current_dhikr"
-                android:textColor="@color/colorAccent"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:layout_weight="1"
+                android:fontFamily="@font/amiri_bold"
+                android:singleLine="true"
+                android:text="@string/app_name"
+                android:textColor="@color/cream"
+                android:textSize="24sp" />
 
-            <com.google.android.material.card.MaterialCardView
+            <ImageButton
+                android:id="@+id/btn_lang"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/glass_icon_bg"
+                android:contentDescription="@null"
+                android:padding="11dp"
+                android:src="@drawable/ic_language"
+                android:tint="@color/cream" />
+
+            <ImageButton
+                android:id="@+id/btn_dhikrs"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/glass_icon_bg"
+                android:contentDescription="@null"
+                android:layout_marginStart="8dp"
+                android:padding="11dp"
+                android:src="@drawable/ic_book"
+                android:tint="@color/cream" />
+
+            <ImageButton
+                android:id="@+id/btn_settings"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:background="@drawable/glass_icon_bg"
+                android:contentDescription="@null"
+                android:layout_marginStart="8dp"
+                android:padding="11dp"
+                android:src="@drawable/ic_settings"
+                android:tint="@color/cream" />
+        </LinearLayout>
+
+        <!-- Dhikr hero card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/dhikr_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            app:cardBackgroundColor="@color/glass"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="8dp"
+            app:strokeColor="@color/gold_stroke"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                app:cardBackgroundColor="@color/surface"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp">
+                android:orientation="vertical"
+                android:padding="16dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:padding="24dp">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <TextView
-                        android:id="@+id/dhikr_text"
-                        android:layout_width="match_parent"
+                        android:id="@+id/dhikr_label"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:lineSpacingExtra="4sp"
-                        android:textSize="34sp"
-                        android:textStyle="bold" />
+                        android:layout_weight="1"
+                        android:fontFamily="@font/amiri_bold"
+                        android:textColor="@color/gold"
+                        android:textSize="14sp" />
 
                     <TextView
                         android:id="@+id/rep_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="100"
-                        android:textColor="@color/colorPrimary"
-                        android:textSize="18sp"
+                        android:background="@drawable/chip_gold"
+                        android:fontFamily="@font/marcellus"
+                        android:textColor="@color/gold"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/guidance_text"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:gravity="center"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="16sp"
-                        android:textStyle="italic" />
-
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_listen"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/listen"
-                    style="?attr/materialButtonOutlinedStyle" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_guidance"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/guidance"
-                    style="?attr/materialButtonOutlinedStyle" />
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <!-- Center: Misbaha -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1.2"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="8dp">
-
-            <com.misbaha.app.MisbahaView
-                android:id="@+id/misbaha_view"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                app:beadColor="#6FB08A"
-                app:accentColor="#BFE3C9"
-                app:tasselColor="#D4A853" />
-
-        </LinearLayout>
-
-        <!-- Right: Counter -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="8dp">
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="200dp"
-                android:layout_height="200dp"
-                app:cardBackgroundColor="@color/surface"
-                app:cardCornerRadius="100dp"
-                app:cardElevation="4dp">
-
-                <FrameLayout
+                <TextView
+                    android:id="@+id/dhikr_text"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:autoSizeMaxTextSize="34sp"
+                    android:autoSizeMinTextSize="18sp"
+                    android:autoSizeStepGranularity="1sp"
+                    android:autoSizeTextType="uniform"
+                    android:fontFamily="@font/amiri_bold"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4sp"
+                    android:maxLines="4"
+                    android:textColor="@color/cream"
+                    android:textSize="30sp" />
 
-                    <TextView
-                        android:id="@+id/count_value"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:text="0"
-                        android:textColor="@color/text_primary"
-                        android:textSize="40sp"
-                        android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/translit_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="@font/marcellus"
+                    android:gravity="center"
+                    android:textColor="@color/gold"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
 
-                    <TextView
-                        android:id="@+id/target_value"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="28dp"
-                        android:text="100"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="16sp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_virtue_toggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="4dp"
+                    android:minHeight="0dp"
+                    android:textSize="13sp"
+                    app:iconPadding="6dp"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/gold"
+                    style="@style/Widget.Misbaha.Button.Text" />
 
-                    <TextView
-                        android:id="@+id/percent_text"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="52dp"
-                        android:text="0%"
-                        android:textColor="@color/colorAccent"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </FrameLayout>
-            </com.google.android.material.card.MaterialCardView>
+                <TextView
+                    android:id="@+id/virtue_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/amiri_regular"
+                    android:gravity="center"
+                    android:lineSpacingExtra="3sp"
+                    android:paddingTop="6dp"
+                    android:textColor="@color/muted"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_increment"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:layout_marginTop="16dp"
-                android:text="+"
-                android:textSize="28sp"
-                android:textStyle="bold"
-                style="?attr/materialButtonOutlinedStyle" />
+        <!-- Misbaha -->
+        <com.misbaha.app.MisbahaView
+            android:id="@+id/misbaha"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="2dp"
+            android:layout_weight="1" />
+
+        <!-- Bottom dock -->
+        <LinearLayout
+            android:id="@+id/dock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:orientation="horizontal">
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="54dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:orientation="horizontal">
+                android:orientation="vertical">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_reset"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/reset"
-                    style="?attr/materialButtonOutlinedStyle" />
+                <ImageButton
+                    android:id="@+id/btn_listen"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/glass_icon_bg"
+                    android:contentDescription="@null"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_headphones"
+                    android:tint="@color/gold" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_auto"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/auto"
-                    style="?attr/materialButtonOutlinedStyle" />
+                <ImageButton
+                    android:id="@+id/btn_guidance"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/glass_icon_bg"
+                    android:contentDescription="@null"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_help"
+                    android:tint="@color/gold" />
             </LinearLayout>
 
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <com.misbaha.app.ProgressRingView
+                    android:id="@+id/ring"
+                    android:layout_width="190dp"
+                    android:layout_height="190dp"
+                    android:layout_gravity="center" />
+
+                <TextView
+                    android:id="@+id/hint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:layout_marginBottom="2dp"
+                    android:textColor="@color/muted"
+                    android:textSize="11sp" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="54dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageButton
+                    android:id="@+id/btn_reset"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/glass_icon_bg"
+                    android:contentDescription="@null"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_replay"
+                    android:tint="@color/cream" />
+
+                <ImageButton
+                    android:id="@+id/btn_auto"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/glass_icon_bg"
+                    android:contentDescription="@null"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_play"
+                    android:tint="@color/emerald" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-
-</LinearLayout>
+</FrameLayout>
