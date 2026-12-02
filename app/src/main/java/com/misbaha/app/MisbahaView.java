@@ -136,7 +136,7 @@ public class MisbahaView extends View {
         super.onSizeChanged(nw, nh, oldw, oldh);
         w = nw; h = nh;
         float minDim = Math.min(w, h);
-        beadBaseR = Math.max(4f, minDim * 0.016f); // normal size
+        beadBaseR = Math.max(4f, minDim * 0.0288f); // ~1.8x larger beads, packed tightly
         visible = 9; // only 9 visible at once, top arc of a full circle
         buildCurve();
         rebuildSprites();
@@ -145,8 +145,8 @@ public class MisbahaView extends View {
     private void buildCurve() {
         if (w == 0 || h == 0) return;
         float cx = w / 2f, cy = h / 2f;
-        float pad = beadBaseR + 1f; // edge-to-edge: ring hugs the screen
-        float ringR = Math.max(10f, Math.min(w, h) / 2f - pad);
+        // Full screen width, edge-to-edge; arc clips off both sides.
+        float ringR = Math.max(10f, w / 2f);
 
         // NOT a full tiny circle: render only the top arc, edge-to-edge.
         // Circle math (arc table) is full-circle; only the drawn cord is the top arc.
@@ -467,15 +467,7 @@ public class MisbahaView extends View {
         super.onDraw(canvas);
         if (w == 0 || h == 0 || cordPath == null) return;
 
-        // cord shadow + cord
-        canvas.drawPath(cordPath, cordShadowPaint);
-        canvas.save();
-        canvas.translate(0.5f, beadBaseR * 0.12f);
-        canvas.drawPath(cordPath, cordPaint);
-        canvas.restore();
-        canvas.drawPath(cordPath, cordPaint);
-        // tiny highlight on cord
-        Paint hl = cordShadowPaint;
+        // No faint background circle / guide line; the misbaha string is implied by beads.
         // draw beads far -> near
         float scrollEff = scroll + dragDelta;
         float pulse = 0.5f + 0.5f * (float) Math.sin(System.nanoTime() / 1_000_000_000.0 * 2 * Math.PI * 1.1);
@@ -524,7 +516,7 @@ public class MisbahaView extends View {
         boolean active = (p == 0);
         if (active) { r *= 1.06f + 0.05f * pulse; }
         if (type == 1) r *= 1.18f;
-        if (type == 2) r *= 1.30f;
+        if (type == 2) r *= 2.0f; // center tassel/divider bead ~2x
 
         // shadow
         shadowPaint.setColor(0x44000000);
