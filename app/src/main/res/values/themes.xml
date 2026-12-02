@@ -6,14 +6,5 @@
         <item name="android:statusBarColor">@color/colorPrimaryDark</item>
         <item name="android:navigationBarColor">@color/colorPrimaryDark</item>
         <item name="android:windowBackground">@color/colorPrimaryDark</item>
-        <item name="materialButtonStyle">@style/Widget.Misbaha.Button</item>
-    </style>
-
-    <style name="Widget.Misbaha.Button" parent="Widget.MaterialComponents.Button">
-        <item name="cornerRadius">12dp</item>
-    </style>
-
-    <style name="Widget.Misbaha.Button.Primary" parent="Widget.MaterialComponents.Button.Contained">
-        <item name="cornerRadius">50%</item>
     </style>
 </resources>
