@@ -1,10 +1,5 @@
-// Root build.gradle — no buildscript needed; app module uses the plugins DSL.
-allprojects {
-    repositories {
-        google()
-        mavenCentral()
-    }
-}
+// Root build.gradle — repositories are managed in settings.gradle
+// via dependencyResolutionManagement. The app module uses the plugins DSL.
 
 task clean(type: Delete) {
     delete rootProject.buildDir
