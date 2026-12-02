@@ -1,6 +1,7 @@
 package com.misbaha.app;
 
 import android.content.Context;
+import android.media.AudioAttributes;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.Voice;
@@ -24,8 +25,14 @@ public class VoiceHelper implements TextToSpeech.OnInitListener {
         if (status != TextToSpeech.SUCCESS) { ready = false; return; }
         ready = true;
         applyLocale(preferredLang);
-        tts.setSpeechRate(0.82f);
+        tts.setSpeechRate(0.82f); // slower, human-paced recitation
         tts.setPitch(0.98f);
+        try {
+            tts.setAudioAttributes(new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .build());
+        } catch (Exception ignored) {}
     }
 
     public void setPreferredLang(String lang) {
